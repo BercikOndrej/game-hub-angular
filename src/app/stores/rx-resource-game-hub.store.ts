@@ -68,7 +68,7 @@ export default class RxResourceGameHubStore {
       : false,
   );
 
-  private readonly setInicialGameState = (): void => {
+  private readonly setInitialGameState = (): void => {
     this.page.set(1);
   };
 
@@ -98,7 +98,7 @@ export default class RxResourceGameHubStore {
 
   private readonly setGenreIdFunction = (genreId: number): void => {
     this.selectedGenreId.set(genreId);
-    this.setInicialGameState();
+    this.setInitialGameState();
   };
 
   // API
@@ -123,7 +123,7 @@ export default class RxResourceGameHubStore {
       .filter((id: number) => ids.includes(id));
 
     this.selectedPlatformIds.set(foundedList ? [...foundedList] : []);
-    this.setInicialGameState();
+    this.setInitialGameState();
   };
 
   // API

@@ -3,14 +3,14 @@
   <p>Games are loading...</p>
 }
 @if (store.gamesError()) {
-  <p class="error-text">Error occures: {{ this.store.gamesError()?.message }}</p>
+  <p class="error-text">Error occurs: {{ this.store.gamesError()?.message }}</p>
 }
 
 @if (store.arePlatformsLoading()) {
   <p>Platforms are loading...</p>
 }
 @if (store.platformsError()) {
-  <p class="error-text">Error occures: {{ this.store.platformsError()?.message }}</p>
+  <p class="error-text">Error occurs: {{ this.store.platformsError()?.message }}</p>
 }
 
 <!-- Filters -->
@@ -24,7 +24,7 @@
 </div>
 
 <div class="game-container">
-  @if (store.games().length < 1) {
+  @if (store.games().length < 1 && !store.areGamesLoading()) {
     <span>No games are available</span>
   }
   @for (game of store.games(); track game.id) {

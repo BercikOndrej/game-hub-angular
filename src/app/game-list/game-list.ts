@@ -60,6 +60,7 @@ const PLATFORM_ICON_MAP: Partial<Record<string, string>> = {
 })
 export class GameList {
   // Signal store
+
   // private store = inject(GameHubSignalStore);
   // protected games = linkedSignal(() => this.store.getGames());
 

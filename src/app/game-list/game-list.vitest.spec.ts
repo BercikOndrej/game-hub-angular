@@ -49,7 +49,7 @@ describe('Game list', async () => {
     await expect.element(page.getByText('test game 2')).toBeVisible();
   });
 
-  it('should display info message when no games are unvailable', async () => {
+  it('should display info message when no games are unavailable', async () => {
     worker.use(
       http.get('https://api.rawg.io/api/games', () =>
         HttpResponse.json({
@@ -63,22 +63,22 @@ describe('Game list', async () => {
     await expect.element(page.getByText('No games are available')).toBeVisible();
   });
 
-  it('should display warning message while error occures during games loading', async () => {
+  it('should display warning message while error occurs during games loading', async () => {
     worker.use(http.get('https://api.rawg.io/api/games', () => HttpResponse.error()));
 
     await setup();
 
-    await expect.element(page.getByText(/Error occures:/)).toBeVisible();
+    await expect.element(page.getByText(/Error occurs:/)).toBeVisible();
   });
 
-  it('should display warning message while error occures during platforms loading', async () => {
+  it('should display warning message while error occurs during platforms loading', async () => {
     worker.use(
       http.get('https://api.rawg.io/api/platforms/lists/parents', () => HttpResponse.error()),
     );
 
     await setup();
 
-    await expect.element(page.getByText(/Error occures:/)).toBeVisible();
+    await expect.element(page.getByText(/Error occurs:/)).toBeVisible();
   });
 
   it('should display only games for selected platform after filtering', async () => {
