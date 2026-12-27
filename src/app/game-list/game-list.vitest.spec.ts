@@ -4,6 +4,7 @@ import { render } from 'vitest-browser-angular';
 import { GameList } from './game-list';
 import { provideHttpClient } from '@angular/common/http';
 import { page } from 'vitest/browser';
+import { environment } from '../../environments/environment';
 
 const TEST_GAMES = [
   {
@@ -68,26 +69,22 @@ describe('Game list', async () => {
 
     await setup();
 
-    await expect.element(page.getByText(/Error occurs:/)).toBeVisible();
+    await expect.element(page.getByText(/Error occurs:.*\/games/)).toBeVisible();
   });
 
   it('should display warning message while error occurs during platforms loading', async () => {
-    worker.use(
-      http.get('https://api.rawg.io/api/platforms/lists/parents', () => HttpResponse.error()),
-    );
+    worker.use(http.get(`${environment.apiUrl}/platforms`, () => HttpResponse.error()));
 
     await setup();
 
-    await expect.element(page.getByText(/Error occurs:/)).toBeVisible();
+    await expect.element(page.getByText(/Error occurs:.*\/platforms/)).toBeVisible();
   });
 
   it('should display only games for selected platform after filtering', async () => {
     const gamesRequestSpy = vi.fn<(platformIds: string | null) => void>();
 
     const handlers: AnyHandler[] = [
-      http.get('https://api.rawg.io/api/platforms/lists/parents', () =>
-        HttpResponse.json({ count: TEST_PLATFORMS.length, results: TEST_PLATFORMS }),
-      ),
+      http.get(`${environment.apiUrl}/platforms`, () => HttpResponse.json(TEST_PLATFORMS)),
       http.get('https://api.rawg.io/api/games', ({ request }) => {
         const platformIds: string | null = new URL(request.url).searchParams.get(
           'parent_platforms',

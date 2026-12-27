@@ -19,9 +19,9 @@ export interface GameQuery {
 export class ApiService {
   private readonly GenresUrl = `${environment.apiUrl}/genres`;
   // private readonly GamesUrl = `${environment.apiUrl}/games`;
-  // private readonly PlatformsUrl = `${environment.apiUrl}/platforms`;
+  private readonly PlatformsUrl = `${environment.apiUrl}/platforms`;
   private readonly GamesUrl = 'https://api.rawg.io/api/games';
-  private readonly PlatformsUrl = 'https://api.rawg.io/api/platforms/lists/parents';
+  // private readonly PlatformsUrl = 'https://api.rawg.io/api/platforms/lists/parents';
   private readonly client = inject(HttpClient);
 
   public loadGames(query: GameQuery): Observable<ApiResponse<Game>> {
@@ -68,7 +68,6 @@ export class ApiService {
 
   public loadPlatforms(): Observable<Platform[]> {
     return this.client
-      .get<ApiResponse<Platform>>(this.PlatformsUrl, {})
-      .pipe(map((response) => response.results));
+      .get<Platform[]>(this.PlatformsUrl, {})
   }
 }
