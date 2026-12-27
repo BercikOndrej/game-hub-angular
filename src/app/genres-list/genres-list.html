@@ -3,7 +3,7 @@
     <p>Genres are loading</p>
   }
   @if (this.store.genresError()) {
-    <p>Error occures? {{ this.store.genresError()?.message }}</p>
+    <p>Error occurs? {{ this.store.genresError()?.message }}</p>
   }
   @for (genre of this.genres(); track genre.id) {
     <li>
@@ -14,7 +14,7 @@
         class="list-container__card"
       >
         <div class="body card__body">
-          <img class="body__image" [src]="genre.backgroundImage" alt="Genre image" />
+          <img class="body__image" [src]="genre.imageBackground" alt="Genre image" />
           <p class="body__text">{{ genre.name }}</p>
         </div>
       </app-card>

@@ -5,6 +5,7 @@ import { ApiResponse } from '../types/api-response';
 import * as MapHelpers from '../types/map-helpers';
 import { GameDto, GenreDto } from '../types/dtos';
 import { Game, Genre, Platform } from '../types/games';
+import {environment} from '../../environments/environment';
 
 export interface GameQuery {
   platformIds: number[];
@@ -16,30 +17,14 @@ export interface GameQuery {
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
-  private readonly GenresUrl = 'https://api.rawg.io/api/genres';
+  private readonly GenresUrl = `${environment.apiUrl}/genres`;
+  // private readonly GamesUrl = `${environment.apiUrl}/games`;
+  // private readonly PlatformsUrl = `${environment.apiUrl}/platforms`;
   private readonly GamesUrl = 'https://api.rawg.io/api/games';
   private readonly PlatformsUrl = 'https://api.rawg.io/api/platforms/lists/parents';
   private readonly client = inject(HttpClient);
 
-  // private cache: Map<string, Observable<Game[]>> = new Map();
-
-  // public invalidateCache(): void {
-  //   this.cache.clear();
-  // }
-
   public loadGames(query: GameQuery): Observable<ApiResponse<Game>> {
-    // Json could come insorted -> different string for same query
-    // map function map key to tuple
-    // const key = JSON.stringify(
-    //   Object.keys(query)
-    //     .sort()
-    //     .map((key) => [key, query[key as keyof GameQuery]]),
-    // );
-
-    // if (this.cache.has(key)) {
-    //   return this.cache.get(key)!;
-    // }
-
     let params = new HttpParams();
     if (query.platformIds.length > 0) {
       params = params.set('parent_platforms', query.platformIds.join(','));
@@ -60,10 +45,8 @@ export class ApiService {
         ...response,
         results: response.results.map((dto: GameDto) => MapHelpers.dtoToGame(dto)),
       })),
-      // shareReplay({ bufferSize: 1, refCount: false }),
     );
 
-    // this.cache.set(key, request);
     return request;
   }
 
@@ -75,14 +58,12 @@ export class ApiService {
 
   public loadGenres(): Observable<Genre[]> {
     return this.client
-      .get<ApiResponse<GenreDto>>(this.GenresUrl, {})
-      .pipe(map((response) => response.results.map((dto: GenreDto) => MapHelpers.dtoToGenre(dto))));
+      .get<Genre[]>(this.GenresUrl, {});
   }
 
   public getGennre(): Observable<Genre> {
     return this.client
-      .get<GenreDto>(this.GenresUrl, {})
-      .pipe(map((dto: GenreDto) => MapHelpers.dtoToGenre(dto)));
+      .get<Genre>(this.GenresUrl, {});
   }
 
   public loadPlatforms(): Observable<Platform[]> {

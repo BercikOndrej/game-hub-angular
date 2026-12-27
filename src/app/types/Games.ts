@@ -3,7 +3,7 @@ export interface Genre {
   name: string;
   slug: string;
   gamesCount: number;
-  backgroundImage: string;
+  imageBackground: string;
   description?: string;
 }
 

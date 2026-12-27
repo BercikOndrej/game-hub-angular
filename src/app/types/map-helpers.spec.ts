@@ -1,5 +1,5 @@
 import { GameDto, GenreDto } from './dtos';
-import { dtoToGame, dtoToGenre } from './map-helpers';
+import { dtoToGame } from './map-helpers';
 
 describe('dtoToGame', () => {
   it('maps background_image to backgroundImage and flattens platforms', () => {
@@ -29,30 +29,6 @@ describe('dtoToGame', () => {
         { id: 1, name: 'PC', slug: 'pc' },
         { id: 2, name: 'PlayStation', slug: 'playstation' },
       ],
-    });
-  });
-});
-
-describe('dtoToGenre', () => {
-  it('maps all properties from snake naming to camel case naming', () => {
-    const dto: GenreDto = {
-      id: 1,
-      slug: 'strategy',
-      name: 'Cyberpunk 2077',
-      games_count: 1000,
-      image_background: 'https://example.com/image.jpg',
-      description: 'test description',
-    };
-
-    const result = dtoToGenre(dto);
-
-    expect(result).toMatchObject({
-      id: 1,
-      slug: 'strategy',
-      name: 'Cyberpunk 2077',
-      gamesCount: 1000,
-      backgroundImage: 'https://example.com/image.jpg',
-      description: 'test description',
     });
   });
 });
