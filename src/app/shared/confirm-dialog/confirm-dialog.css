@@ -2,13 +2,21 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-top: 1em;
 }
 
 :host {
   display: flex;
   flex-direction: column;
-  gap: 1em;
-  border-radius: 1em;
-  background-color: whitesmoke;
+  gap: 0.75em;
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius);
+  background-color: var(--gh-surface);
+  color: var(--gh-text);
+  box-shadow: var(--gh-shadow-overlay);
   padding: 2em;
+}
+
+p {
+  color: var(--gh-muted);
 }

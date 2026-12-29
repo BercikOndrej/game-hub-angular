@@ -1,28 +1,28 @@
 .button-container {
-  padding: 0.5em;
-  background-color: whitesmoke;
-  border-radius: 0.5em;
+  min-height: 2.75em;
+  padding: 0.5em 1em;
+  background-color: var(--gh-surface);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-small);
   display: inline-flex;
   align-items: center;
-  gap: 2em;
-  box-shadow: 4px -4px 4px rgba(0, 0, 0, 0.1);
+  gap: 1em;
+  font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color var(--gh-transition),
+    border-color var(--gh-transition);
 }
 
 .button-container:hover {
-  cursor: pointer;
-  background-color: lightgray;
-  transition-duration: 500ms;
+  background-color: var(--gh-surface-hover);
+  border-color: var(--gh-accent);
 }
 
-.button--disabled {
-  color: lightgray;
-  background-color: white;
-  border: solid gray 1px;
-}
-
+.button--disabled,
 .button--disabled:hover {
+  color: var(--gh-muted);
+  background-color: transparent;
+  border-color: var(--gh-border);
   cursor: default;
-  background-color: white;
-  transform: none;
 }

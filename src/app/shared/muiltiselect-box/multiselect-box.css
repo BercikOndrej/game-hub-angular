@@ -1,9 +1,12 @@
 .overlay-container {
   display: block;
-  border: none;
-  border-radius: 1em;
-  background-color: white;
-  overflow: hidden;
+  max-height: 60vh;
+  padding: 0.5em;
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius);
+  background-color: var(--gh-surface);
+  box-shadow: var(--gh-shadow-overlay);
+  overflow: hidden auto;
 }
 
 .overlay-container__item {
@@ -12,16 +15,22 @@
   align-items: center;
   justify-content: space-between;
   gap: 2em;
-  padding: 0.5em 2em;
+  padding: 0.6em 1em;
+  border-radius: var(--gh-radius-small);
+  transition: background-color var(--gh-transition);
 }
 
 .overlay-container__item:hover {
-  transition-duration: 500ms;
-  background-color: lightgray;
+  background-color: var(--gh-surface-hover);
   cursor: pointer;
-  transition-property: background-color, transform;
+}
+
+/* The list scrolls, so an outer outline would be clipped */
+.overlay-container__item:focus-visible {
+  outline-offset: -2px;
 }
 
 .overlay-container__item--selected {
-  background-color: lightgray;
+  color: var(--gh-accent);
+  font-weight: 600;
 }

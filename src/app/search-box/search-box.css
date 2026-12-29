@@ -3,43 +3,48 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5em;
-  padding: 0.5em 1em;
-  background-color: whitesmoke;
-  border-radius: 1em;
+  padding: 0.25em 1em;
+  background-color: var(--gh-surface);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius);
+  color: var(--gh-muted);
+  transition:
+    background-color var(--gh-transition),
+    border-color var(--gh-transition);
 }
 
 :host:hover {
-  background-color: lightgray;
-  transition-duration: 500ms;
-  transition-property: transform, background-color;
+  background-color: var(--gh-surface-hover);
 }
 
 :host:focus-within {
-  outline: 1px solid black;
+  border-color: var(--gh-accent);
+  outline: 1px solid var(--gh-accent);
 }
 
 .search-input {
   width: 100%;
-  padding: 0.5em;
+  padding: 0.75em 0.5em;
   border: none;
-  background-color: whitesmoke;
+  background-color: transparent;
+  color: var(--gh-text);
 }
 
-:host:hover .search-input {
-  background-color: lightgray;
-  transition-duration: 500ms;
-  transition-property: transform, background-color;
+.search-input::placeholder {
+  color: var(--gh-muted);
+  opacity: 1;
 }
 
+/* Focus is shown on the whole box by :focus-within */
 .search-input:focus {
   outline: none;
-  border: none;
 }
 
-.search-input .search-hint {
-  color: gray;
+.search-hint {
+  font-variant-numeric: tabular-nums;
 }
 
 .clickable:hover {
+  color: var(--gh-text);
   cursor: pointer;
 }

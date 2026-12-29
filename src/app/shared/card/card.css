@@ -2,18 +2,22 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  border-radius: 1em;
+  border-radius: var(--gh-radius);
   gap: 1em;
   overflow: hidden;
+  transition:
+    background-color var(--gh-transition),
+    border-color var(--gh-transition),
+    color var(--gh-transition);
 }
 
 :host(.clickable):hover {
   cursor: pointer;
-  background-color: lightgrey;
-  transition-duration: 500ms;
-  transition-property: transform, background-color;
+  background-color: var(--gh-surface-hover);
 }
 
-:host(.selected) {
-  background-color: lightgrey;
+:host(.selected),
+:host(.selected.clickable):hover {
+  background-color: var(--gh-accent);
+  color: var(--gh-on-accent);
 }

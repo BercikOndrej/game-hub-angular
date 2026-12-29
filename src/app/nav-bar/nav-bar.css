@@ -6,6 +6,7 @@
   align-items: center;
   gap: 1em;
   padding: 1em 2em;
+  border-bottom: 1px solid var(--gh-border);
 }
 
 .navbar-container__icon {

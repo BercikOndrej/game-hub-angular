@@ -1,25 +1,28 @@
 .list-container {
   width: 100%;
+  padding-top: 1em;
 }
 
 .list-container__card {
-  border-radius: 0 1rem 1rem 0;
+  border-radius: 0 var(--gh-radius) var(--gh-radius) 0;
 }
 
 .card__body {
   display: flex;
   align-items: center;
-  gap: 0.5em;
-  padding: 1em 0 1em 2em;
+  gap: 1em;
+  padding: 0.6em 1em 0.6em 2em;
 }
 
 .body__image {
-  border-radius: 0.5rem;
+  flex-shrink: 0;
+  border-radius: var(--gh-radius-small);
   width: 3em;
   height: 3em;
+  object-fit: cover;
 }
 
 .body__text {
-  font-size: 1.25em;
-  font-weight: 400;
+  font-size: 1.1em;
+  font-weight: 500;
 }

@@ -1,8 +1,70 @@
 @import '@angular/cdk/overlay-prebuilt.css';
 
 /* You can add global styles to this file, and also import other style files */
+
+/* #region Design tokens: switch the look with data-theme on <html> */
 html {
   height: 100%;
+  --gh-transition: 180ms ease-out;
+}
+
+html[data-theme='vitrina'] {
+  color-scheme: dark;
+  --gh-bg: #10201b;
+  --gh-surface: #182c25;
+  --gh-surface-hover: #213a31;
+  --gh-text: #f3ecdc;
+  --gh-muted: #a9b8ab;
+  --gh-border: #2c463c;
+  --gh-accent: #ff7a5c;
+  --gh-on-accent: #10201b;
+  --gh-danger: #ff9b9b;
+  --gh-font-display: 'Bricolage Grotesque', sans-serif;
+  --gh-font-body: 'Figtree', sans-serif;
+  --gh-radius: 14px;
+  --gh-radius-small: 10px;
+  --gh-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  --gh-shadow-overlay: 0 16px 48px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme='rejstrik'] {
+  color-scheme: light;
+  --gh-bg: #f4f6f8;
+  --gh-surface: #ffffff;
+  --gh-surface-hover: #e9edf5;
+  --gh-text: #14171f;
+  --gh-muted: #566072;
+  --gh-border: #d5dbe5;
+  --gh-accent: #1f3fd6;
+  --gh-on-accent: #ffffff;
+  --gh-danger: #b42318;
+  --gh-font-display: 'Archivo', sans-serif;
+  --gh-font-body: 'Archivo', sans-serif;
+  --gh-radius: 2px;
+  --gh-radius-small: 2px;
+  --gh-shadow: none;
+  --gh-shadow-overlay: 0 12px 32px rgba(20, 23, 31, 0.16);
+}
+/* #endregion */
+
+/* Overrides the Material defaults, this file is loaded after material-theme.scss */
+body {
+  /* Follow the theme instead of the light scheme that Material sets on body */
+  color-scheme: inherit;
+  background-color: var(--gh-bg);
+  color: var(--gh-text);
+  font-family: var(--gh-font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--gh-font-display);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gh-accent);
+  outline-offset: 2px;
 }
 
 button {
@@ -62,8 +124,17 @@ a {
 
 .tooltip-container {
   padding: 0.5em 1em;
-  border-radius: 8px;
-  background-color: whitesmoke;
-  font-weight: 700;
-  box-shadow: 6px -6px 5px rgba(0, 0, 0, 0.1);
+  border-radius: var(--gh-radius-small);
+  background-color: var(--gh-text);
+  color: var(--gh-bg);
+  font-weight: 600;
+  box-shadow: var(--gh-shadow-overlay);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
 }

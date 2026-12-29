@@ -1,8 +1,10 @@
 .game-title {
   display: block;
-  margin: 0.5em 0 1em 0;
+  margin: 0.5em 0 0.6em 0;
   font-weight: 700;
   font-size: 3em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .filter-container {
@@ -10,29 +12,45 @@
   justify-content: start;
   align-items: center;
   margin: 1em 1em 1em 0;
-  gap: 2em;
+  gap: 1em;
 }
 
 .game-container {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1em;
+  gap: 1.25em;
   margin-top: 2em;
   padding: 0 2em 2em 0;
 }
 
 .error-text {
-  color: red;
+  color: var(--gh-danger);
 }
 
 .game-card {
-  background-color: whitesmoke;
-  box-shadow: 6px -6px 5px rgba(0, 0, 0, 0.1);
+  background-color: var(--gh-surface);
+  border: 1px solid var(--gh-border);
+  box-shadow: var(--gh-shadow);
+}
+
+.game-card:hover {
+  border-color: var(--gh-accent);
+}
+
+.header {
+  overflow: hidden;
 }
 
 .header__image {
   width: 100%;
   height: 12em;
+  object-fit: cover;
+  background-color: var(--gh-surface-hover);
+  transition: transform var(--gh-transition);
+}
+
+.game-card:hover .header__image {
+  transform: scale(1.04);
 }
 
 .card__body {
@@ -40,29 +58,34 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 1em;
-  margin: 0.5em 2em;
+  margin: 0 1em;
 }
 
 .body__text {
   width: 100%;
+  font-family: var(--gh-font-display);
   font-weight: 700;
-  font-size: 1.5em;
-  align-self: center;
-  text-align: center;
+  font-size: 1.25em;
+  line-height: 1.25;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .card__footer {
   width: 100%;
   display: flex;
-  gap: 1em;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em 1em;
   justify-content: space-between;
-  padding: 1em;
+  padding: 0 1em 1em;
   margin-top: auto;
 }
 
 .footer__platform-container {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 0.5em;
+  color: var(--gh-muted);
 }
