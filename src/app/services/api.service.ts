@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
-import { ApiResponse } from '../types/api-response';
+import { PageResponse } from '../types/page-response';
 import * as MapHelpers from '../types/map-helpers';
 import { GameDto, GenreDto } from '../types/dtos';
 import { Game, Genre, Platform } from '../types/games';
@@ -18,19 +18,19 @@ export interface GameQuery {
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private readonly GenresUrl = `${environment.apiUrl}/genres`;
-  // private readonly GamesUrl = `${environment.apiUrl}/games`;
+  private readonly GamesUrl = `${environment.apiUrl}/games`;
   private readonly PlatformsUrl = `${environment.apiUrl}/platforms`;
-  private readonly GamesUrl = 'https://api.rawg.io/api/games';
-  // private readonly PlatformsUrl = 'https://api.rawg.io/api/platforms/lists/parents';
   private readonly client = inject(HttpClient);
 
-  public loadGames(query: GameQuery): Observable<ApiResponse<Game>> {
+  public loadGames(query: GameQuery): Observable<PageResponse<Game>> {
     let params = new HttpParams();
-    if (query.platformIds.length > 0) {
-      params = params.set('parent_platforms', query.platformIds.join(','));
+
+    for (const platformId of query.platformIds) {
+      params = params.append('platformIds', platformId);
     }
+
     if (query.genreId) {
-      params = params.set('genres', query.genreId.toString());
+      params = params.set('genreId', query.genreId.toString());
     }
 
     if (query.search) {
@@ -38,32 +38,15 @@ export class ApiService {
     }
 
     params = params.set('page', query.page);
-    params = params.set('page_size', query.pageSize);
+    params = params.set('pageSize', query.pageSize);
 
-    const request = this.client.get<ApiResponse<GameDto>>(this.GamesUrl, { params }).pipe(
-      map((response) => ({
-        ...response,
-        results: response.results.map((dto: GameDto) => MapHelpers.dtoToGame(dto)),
-      })),
-    );
-
-    return request;
+    return this.client.get<PageResponse<Game>>(`${this.GamesUrl}/pagination`, { params });
   }
 
-  public getGame(): Observable<Game> {
-    return this.client
-      .get<GameDto>(this.GamesUrl, {})
-      .pipe(map((dto: GameDto) => MapHelpers.dtoToGame(dto)));
-  }
 
   public loadGenres(): Observable<Genre[]> {
     return this.client
       .get<Genre[]>(this.GenresUrl, {});
-  }
-
-  public getGennre(): Observable<Genre> {
-    return this.client
-      .get<Genre>(this.GenresUrl, {});
   }
 
   public loadPlatforms(): Observable<Platform[]> {

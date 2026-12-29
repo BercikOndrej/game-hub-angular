@@ -1,4 +1,3 @@
-import { KeyValuePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { faBrandXbox } from '@ng-icons/font-awesome/brands';
@@ -6,6 +5,7 @@ import { faSolidGamepad } from '@ng-icons/font-awesome/solid';
 import {
   simpleAndroid,
   simpleApple,
+  simpleApplearcade,
   simpleGooglechrome,
   simpleLinux,
   simplePlaystation,
@@ -22,9 +22,10 @@ import { InfiniteScrollingDirective } from '../directives/InfiniteScrollingDirec
 
 const PLATFORM_ICON_MAP: Partial<Record<string, string>> = {
   Pc: 'simpleSteam',
-  Plastation: 'simplePlaystation',
+  Playstation: 'simplePlaystation',
   Xbox: 'faBrandXbox',
-  MacOs: 'simpleApple',
+  MacOs: 'simpleApplearcade',
+  iOS: 'simpleApple',
   Linux: 'simpleLinux',
   Android: 'simpleAndroid',
   Web: 'simpleGooglechrome',
@@ -37,7 +38,6 @@ const PLATFORM_ICON_MAP: Partial<Record<string, string>> = {
     RatingStars,
     NgIcon,
     Tooltip,
-    KeyValuePipe,
     MultiselectBox,
     Button,
     InfiniteScrollingDirective,
@@ -53,6 +53,7 @@ const PLATFORM_ICON_MAP: Partial<Record<string, string>> = {
       simpleAndroid,
       simpleGooglechrome,
       simpleApple,
+      simpleApplearcade,
       faBrandXbox,
       faSolidGamepad,
     }),
@@ -80,42 +81,66 @@ export class GameList {
     this.store.setSeledctedPlatformIds(this.selectedPlatformIds());
   }
 
-  protected normalizePlatformIcons(platforms: readonly Platform[]): Record<string, string> {
-    return platforms
-      .map((platform) => {
-        if (platform.slug.includes('playstation')) {
-          return 'Playstation';
-        }
-        if (platform.slug.includes('windows')) {
-          return 'Pc';
-        }
-        if (platform.slug.includes('macos')) {
-          return 'MacOs';
-        }
-        if (platform.slug.includes('nintendo')) {
-          return 'Nintendo';
-        }
-        if (platform.slug.includes('xbox')) {
-          return 'Xbox';
-        }
-        if (platform.slug.includes('android')) {
-          return 'Android';
-        }
-        if (platform.slug.includes('web')) {
-          return 'Web';
-        }
-        if (platform.slug.includes('linux')) {
-          return 'Linux';
-        }
-        return '';
-      })
-      .filter((key) => key in PLATFORM_ICON_MAP)
-      .reduce<Record<string, string>>((icons, key) => {
-        const icon = PLATFORM_ICON_MAP[key];
-        if (icon) {
-          icons[key] = icon;
-        }
-        return icons;
-      }, {});
+  protected getPlatformIcon(platform: Platform): string {
+    if (platform.slug.includes('playstation')) {
+      return PLATFORM_ICON_MAP['Playstation']!;
+    }
+    if (platform.slug.includes('pc')) {
+      return PLATFORM_ICON_MAP['Pc']!;
+    }
+    if (platform.slug.includes('ios')) {
+      return PLATFORM_ICON_MAP['iOS']!;
+    }
+    if (platform.slug.includes('mac')) {
+      return PLATFORM_ICON_MAP['MacOs']!;
+    }
+    if (platform.slug.includes('nintendo')) {
+      return PLATFORM_ICON_MAP['Nintendo']!;
+    }
+    if (platform.slug.includes('xbox')) {
+      return PLATFORM_ICON_MAP['Xbox']!;
+    }
+    if (platform.slug.includes('android')) {
+      return PLATFORM_ICON_MAP['Android']!;
+    }
+    if (platform.slug.includes('web')) {
+      return PLATFORM_ICON_MAP['Web']!;
+    }
+    if (platform.slug.includes('linux')) {
+      return PLATFORM_ICON_MAP['Linux']!;
+    }
+    return '';
   }
+
+  // protected normalizePlatformIcons(platforms: readonly Platform[]): Record<string, string> {
+  //   return platforms
+  //     .map((platform) => {
+  //       if (platform.slug.includes('playstation')) {
+  //         return 'Playstation';
+  //       }
+  //       if (platform.slug.includes('windows')) {
+  //         return 'Pc';
+  //       }
+  //       if (platform.slug.includes('macos')) {
+  //         return 'MacOs';
+  //       }
+  //       if (platform.slug.includes('nintendo')) {
+  //         return 'Nintendo';
+  //       }
+  //       if (platform.slug.includes('xbox')) {
+  //         return 'Xbox';
+  //       }
+  //       if (platform.slug.includes('android')) {
+  //         return 'Android';
+  //       }
+  //       if (platform.slug.includes('web')) {
+  //         return 'Web';
+  //       }
+  //       if (platform.slug.includes('linux')) {
+  //         return 'Linux';
+  //       }
+  //       return '';
+  //     })
+  //     .filter((key) => key in PLATFORM_ICON_MAP)
+  // }
 }

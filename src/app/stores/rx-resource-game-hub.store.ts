@@ -1,15 +1,17 @@
 import { computed, inject, Injectable, linkedSignal, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ApiService, GameQuery } from '../services/api.service';
-import { ApiResponse } from '../types/api-response';
+import { PageResponse } from '../types/page-response';
 import { Game, Platform } from '../types/games';
+
+type GameFilters = Pick<GameQuery, 'platformIds' | 'genreId' | 'search'>;
 
 @Injectable({ providedIn: 'root' })
 export default class RxResourceGameHubStore {
   private readonly apiService = inject(ApiService);
 
   protected readonly allGames = linkedSignal<Game[] | undefined, Game[]>({
-    source: () => this.gamesPageResource.value()?.results,
+    source: () => this.gamesPageResource.value()?.items,
     computation: (games, prev) => [...(prev?.value ?? []), ...(games ?? [])],
   });
 
@@ -35,7 +37,14 @@ export default class RxResourceGameHubStore {
   // #endregion
 
   // #region Games
-  private readonly page = signal<number>(1);
+  private readonly page = linkedSignal<GameFilters, number>({
+    source: () => ({
+      platformIds: this.selectedPlatformIds(),
+      genreId: this.selectedGenreId(),
+      search: this.search(),
+    }),
+    computation: () => 1,
+  });
 
   private readonly gamesPageResource = rxResource({
     params: () => ({
@@ -49,7 +58,7 @@ export default class RxResourceGameHubStore {
   });
 
   private readonly _games = linkedSignal<
-    { page: number; response: ApiResponse<Game> | undefined },
+    { page: number; response: PageResponse<Game> | undefined },
     Game[]
   >({
     source: () => ({
@@ -58,19 +67,15 @@ export default class RxResourceGameHubStore {
     }),
     computation: ({ page, response }, prev) => {
       const baseItems = page === 1 ? [] : (prev?.value ?? []);
-      return [...baseItems, ...(response?.results ?? [])];
+      return [...baseItems, ...(response?.items ?? [])];
     },
   });
 
   private readonly _hasMore = computed(() =>
     this.gamesPageResource.hasValue()
-      ? this._games().length < this.gamesPageResource.value().count
+      ? this._games().length < this.gamesPageResource.value().totalCount
       : false,
   );
-
-  private readonly setInitialGameState = (): void => {
-    this.page.set(1);
-  };
 
   private readonly _loadMore = (): void => {
     if (!this.hasMore() || this.gamesPageResource.isLoading() || this.gamesPageResource.error()) {
@@ -98,7 +103,6 @@ export default class RxResourceGameHubStore {
 
   private readonly setGenreIdFunction = (genreId: number): void => {
     this.selectedGenreId.set(genreId);
-    this.setInitialGameState();
   };
 
   // API
@@ -123,7 +127,6 @@ export default class RxResourceGameHubStore {
       .filter((id: number) => ids.includes(id));
 
     this.selectedPlatformIds.set(foundedList ? [...foundedList] : []);
-    this.setInitialGameState();
   };
 
   // API

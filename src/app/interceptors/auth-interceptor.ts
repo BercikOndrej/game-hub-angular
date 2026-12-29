@@ -7,7 +7,8 @@ export function authInterceptor(
   next: HttpHandlerFn,
 ): Observable<HttpEvent<unknown>> {
   const newReq = req.clone({
-    params: req.params.set('key', environment.rawgApiKey),
+    // Can do something like this
+    // params: req.params.set('key', environment.rawgApiKey),
   });
   return next(newReq);
 }
